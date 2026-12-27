@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           for attempt in {1..30}; do
-            if curl --fail --silent http://localhost:8080/api/health; then
+            if curl --fail --silent http://localhost:8081/api/health; then
               break
             fi
             if [ "$attempt" -eq 30 ]; then
@@ -36,9 +36,10 @@ jobs:
             fi
             sleep 2
           done
-          curl --fail --silent http://localhost:8080/api/menu
-          curl --fail --silent http://localhost:8080/ > /dev/null
+          curl --fail --silent http://localhost:8081/api/menu
+          curl --fail --silent http://localhost:8081/ > /dev/null
 
       - name: Stop containers
         if: always()
         run: docker compose down --volumes
+
