@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brewandbean-config
+  namespace: brewandbean
+data:
+  MONGO_DATABASE: brewandbean
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: brewandbean-db-auth
+  namespace: brewandbean
+type: Opaque
+stringData:
+  MONGO_USERNAME: brewbean
+  MONGO_PASSWORD: local-demo-password-change-me

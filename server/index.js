@@ -64,7 +64,7 @@ app.post('/api/orders', async (req, res, next) => {
       items.push({ name, quantity, price })
       total += price * quantity
     }
-    const result = await db.collection('pickupOrders').insertOne({ customerName, pickupTime, notes, items, total: Number(total.toFixed(2)), createdAt: new Date() })
+    const result = await db.collection('pickupOrders').insertOne({ customerName, pickupTime, notes, items, total: Number(total.toFixed(2)), status: 'pending', createdAt: new Date() })
     res.status(201).json({ message: 'Pickup order received.', order: { id: result.insertedId.toString(), total } })
   } catch (error) { next(error) }
 })
@@ -96,5 +96,6 @@ initializeDatabase()
   .catch(error => { console.error('Could not start API:', error); process.exit(1) })
 
 process.on('SIGTERM', async () => { await client.close(); process.exit(0) })
+
 
 
