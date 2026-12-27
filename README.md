@@ -1,16 +1,26 @@
-# React + Vite
+# Brew & Bean
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A warm, responsive coffee shop website built with React and Vite. It includes a café landing page, featured drinks, a full menu, a pickup cart, a table request form, and FAQs.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm ci
+npm run dev
+```
 
-## React Compiler
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Check the project
 
-## Expanding the ESLint configuration
+```powershell
+npm run lint
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Git, GitHub, and GitHub Actions assignment
+
+See [PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md) for the commands, workflow explanation, and steps to show the assignment running on GitHub.
+
+The workflow in `.github/workflows/ci.yml` runs on pushes and pull requests targeting `main`. It installs the locked npm dependencies, runs ESLint, and builds the production site.
+
