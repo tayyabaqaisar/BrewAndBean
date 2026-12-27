@@ -180,3 +180,10 @@ The `.github/workflows/compose.yml` workflow runs on pushes to `main` and pull r
 After pushing a change or opening a pull request, check the **Actions** tab on GitHub. A green **BrewAndBean Compose CI** run shows the three-container build and smoke checks passed.
 
 
+
+## Kubernetes assignment
+
+Kubernetes deployment manifests and Minikube instructions are in KUBERNETES_ASSIGNMENT.md. The Kubernetes GitHub Actions workflow is .github/workflows/kubernetes.yml. It validates the Kustomize output and builds the web and API/worker images.
+
+
+

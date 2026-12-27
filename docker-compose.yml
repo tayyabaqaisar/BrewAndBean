@@ -1,5 +1,6 @@
 services:
   web:
+    image: brewandbean-web:local
     build:
       context: .
       dockerfile: Dockerfile
@@ -11,6 +12,7 @@ services:
     restart: unless-stopped
 
   api:
+    image: brewandbean-api:local
     build:
       context: ./server
       dockerfile: Dockerfile
@@ -28,6 +30,20 @@ services:
       retries: 20
     restart: unless-stopped
 
+  order-worker:
+    image: brewandbean-api:local
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    command: ["node", "worker.js"]
+    environment:
+      MONGO_DATABASE: ${MONGO_DATABASE:-brewandbean}
+      MONGODB_URI: mongodb://db:27017/${MONGO_DATABASE:-brewandbean}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
     image: mongo:7
     environment:
@@ -43,4 +59,3 @@ services:
 
 volumes:
   mongo_data:
-
