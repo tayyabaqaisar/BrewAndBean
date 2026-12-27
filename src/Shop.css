@@ -26,3 +26,6 @@
 footer { padding-bottom:72px; }
 :focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.form-notice { color: #6f9b78; font-size: 12px; line-height: 1.5; }
+.book .form-notice { color: #f0c2a9; }
+.drawer .form-notice { color: #557c5d; }

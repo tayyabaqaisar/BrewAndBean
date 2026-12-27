@@ -148,3 +148,33 @@ Include screenshots or a live demonstration of:
 - `git status`, a commit in `git log --oneline`, and the configured remote from `git remote -v`.
 - The commit visible on the GitHub repository page.
 - The successful **BrewAndBean CI** run and its lint/build steps on the GitHub **Actions** tab.
+
+## Docker Compose and the three services
+
+Build and start the full project, including PostgreSQL:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+In another terminal, inspect service status and logs:
+
+```powershell
+docker compose ps
+docker compose logs -f
+```
+
+Open `http://localhost:8080`, add a drink and submit a pickup order, or send a table request. Those forms call the API, and the API stores the submitted records in PostgreSQL. The API status is available at `http://localhost:8080/api/health`.
+
+Stop the project and keep the database volume:
+
+```powershell
+docker compose down
+```
+
+## Docker Compose Actions pipeline
+
+The `.github/workflows/compose.yml` workflow runs on pushes to `main` and pull requests targeting `main`. It validates `docker-compose.yml`, builds the web and API images, starts the web, API, and database services, then checks the website, menu API, and database-backed API health endpoint. The workflow shuts down the temporary services when it finishes.
+
+After pushing a change or opening a pull request, check the **Actions** tab on GitHub. A green **BrewAndBean Compose CI** run shows the three-container build and smoke checks passed.
